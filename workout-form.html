@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workout Tracker - Gym Website</title>
+    <link rel="stylesheet" href="workout-form.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Track Your Workout</h1>
+        <form action="save-workout.php" method="post">
+            <div class="exercise-container">
+                <!-- BENCH PRESS -->
+                <div class="exercise-card">
+                    <h2>Bench Press</h2>
+                    <div class="input-group">
+                        <label for="bench-pr">Enter PR:</label>
+                        <input type="number" id="bench-pr" name="bench-pr" >
+                    </div>
+                </div>
+                <!-- SQUATS -->
+                <div class="exercise-card">
+                    <h2>Squat</h2>
+                    <div class="input-group">
+                        <label for="squat-pr">Enter PR:</label>
+                        <input type="number" id="squat-pr" name="squat-pr" >
+                    </div>
+
+                </div>
+                <!-- DEADLIFT -->
+                <div class="exercise-card">
+                    <h2>Deadlift</h2>
+                    <div class="input-group">
+                        <label for="deadlift-pr">Enter PR:</label>
+                        <input type="number" id="deadlift-pr" name="deadlift-pr" >
+                    </div>
+                </div>
+            
+            <div class="exercise-card" id="date-card">
+                <div class="input-group">
+                        <label for="date">Date:</label>
+                        <input type="Date" id="date" name="date">
+                </div>
+            </div>
+            </div>
+            <div class="form-footer">
+                <button type="submit" class="submit-btn">Save Workout</button>
+                <button type="reset" class="reset-btn">Reset</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>

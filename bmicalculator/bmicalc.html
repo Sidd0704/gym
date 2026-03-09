@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gym BMI Calculator</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="bmi.css" />
+  </head>
+  <body>
+    <div class="container mt-5">
+      <div class="row justify-content-center">
+        <div class="col-md-6">
+          <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+              <h2 class="text-center">BMI Calculator</h2>
+            </div>
+            <div class="card-body">
+              <div class="mb-3">
+                <div class="form-check form-check-inline">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="units"
+                    id="metric"
+                    value="metric"
+                  />
+                  <label class="form-check-label" for="metric">Metric</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    name="units"
+                    id="imperial"
+                    value="imperial"
+                  />
+                  <label class="form-check-label" for="imperial"
+                    >Imperial</label
+                  >
+                </div>
+              </div>
+
+              <form id="bmi-form">
+                <!-- Metric inputs -->
+                <div id="metric-inputs">
+                  <div class="mb-3">
+                    <label for="weight-kg" class="form-label"
+                      >Weight (kg)</label
+                    >
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="weight-kg"
+                      placeholder="Enter your weight"
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label for="height-cm" class="form-label"
+                      >Height (cm)</label
+                    >
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="height-cm"
+                      placeholder="Enter your height"
+                    />
+                  </div>
+                </div>
+
+                <!-- Imperial inputs -->
+                <div id="imperial-inputs" style="display: none">
+                  <div class="mb-3">
+                    <label for="weight-lb" class="form-label"
+                      >Weight (lb)</label
+                    >
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="weight-lb"
+                      placeholder="Enter your weight"
+                    />
+                  </div>
+                  <div class="row mb-3">
+                    <div class="col">
+                      <label for="height-ft" class="form-label"
+                        >Height (ft)</label
+                      >
+                      <input
+                        type="number"
+                        class="form-control"
+                        id="height-ft"
+                        placeholder="Feet"
+                      />
+                    </div>
+                    <div class="col">
+                      <label for="height-in" class="form-label"
+                        >Height (in)</label
+                      >
+                      <input
+                        type="number"
+                        class="form-control"
+                        id="height-in"
+                        placeholder="Inches"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="d-grid">
+                  <button type="submit" class="btn btn-primary">
+                    Calculate BMI
+                  </button>
+                </div>
+              </form>
+              <!-- result -->
+              <div class="mt-4" id="result-container">
+                <div class="alert" id="result-box">
+                  <h4 class="alert-heading">Your BMI Result</h4>
+                  <p>Your BMI: <span id="bmi-value">--</span></p>
+                  <p>Category: <span id="bmi-category">--</span></p>
+                  <div class="mt-3">
+                    <h5 id="bmi-remark" class="text-center mb-2"></h5>
+                    <div class="bmi-scale-container mt-3">
+                      <div class="bmi-scale" id="bmi-scale">
+                        <div class="bmi-section underweight">Underweight</div>
+                        <div class="bmi-section normal">Normal</div>
+                        <div class="bmi-section overweight">Overweight</div>
+                        <div class="bmi-section obese">Obese</div>
+                      </div>
+                      <div class="bmi-pointer" id="bmi-pointer"></div>
+                      <div class="bmi-scale-labels">
+                        <span>16</span>
+                        <span>18.5</span>
+                        <span>25</span>
+                        <span>30</span>
+                        <span>40</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+      // Hide result box initially
+      document.getElementById("result-box").style.display = "none";
+
+      // Unit toggle functionality
+      document.getElementById("metric").addEventListener("change", function () {
+        document.getElementById("metric-inputs").style.display = "block";
+        document.getElementById("imperial-inputs").style.display = "none";
+      });
+
+      document
+        .getElementById("imperial")
+        .addEventListener("change", function () {
+          document.getElementById("metric-inputs").style.display = "none";
+          document.getElementById("imperial-inputs").style.display = "block";
+        });
+
+      document
+        .getElementById("bmi-form")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          let bmi;
+          const isMetric = document.getElementById("metric").checked;
+
+          try {
+            // Calculate BMI based on selected unit system
+            if (isMetric) {
+              // Metric calculation
+              const weight = parseFloat(
+                document.getElementById("weight-kg").value
+              );
+              const height =
+                parseFloat(document.getElementById("height-cm").value) / 100; // Convert cm to meters
+
+              // Validate inputs
+              if (weight <= 0 || height <= 0) {
+                alert("Please enter valid weight and height values");
+                return;
+              }
+
+              bmi = weight / (height * height);
+            } else {
+              // Imperial calculation
+              const weight = parseFloat(
+                document.getElementById("weight-lb").value
+              );
+              const heightFt = parseFloat(
+                document.getElementById("height-ft").value
+              );
+              const heightIn = parseFloat(
+                document.getElementById("height-in").value
+              );
+              const heightInches = heightFt * 12 + heightIn;
+
+              // Validate inputs
+              if (weight <= 0 || heightInches <= 0) {
+                alert("Please enter valid weight and height values");
+                return;
+              }
+
+              // BMI formula for imperial: (weight in pounds) / (height in inches)² × 703
+              bmi = (weight / (heightInches * heightInches)) * 703;
+            }
+
+            // Check if BMI is a valid number
+            if (isNaN(bmi) || !isFinite(bmi)) {
+              throw new Error("Invalid calculation result");
+            }
+
+            // Determine BMI category
+            let category;
+            let alertClass;
+            let remark;
+
+            if (bmi < 18.5) {
+              category = "Underweight";
+              alertClass = "alert-info";
+              remark =
+                "You may need to gain some weight. Consider consulting with a nutritionist.";
+            } else if (bmi >= 18.5 && bmi < 25) {
+              category = "Normal weight";
+              alertClass = "alert-success";
+              remark = "Great job! You're maintaining a healthy weight.";
+            } else if (bmi >= 25 && bmi < 30) {
+              category = "Overweight";
+              alertClass = "alert-warning";
+              remark =
+                "Consider adopting a healthier lifestyle with balanced diet and regular exercise.";
+            } else {
+              category = "Obesity";
+              alertClass = "alert-danger";
+              remark =
+                "It's recommended to consult with a healthcare professional about weight management.";
+            }
+
+            // Display the result
+            const resultElement = document.getElementById("result-box");
+            resultElement.style.display = "block";
+            resultElement.className = `alert ${alertClass}`;
+            document.getElementById("bmi-value").textContent = bmi.toFixed(2);
+            document.getElementById("bmi-category").textContent = category;
+            document.getElementById("bmi-remark").textContent = remark;
+
+            // Position the pointer on the BMI scale
+            const pointer = document.getElementById("bmi-pointer");
+            const scale = document.getElementById("bmi-scale");
+
+            if (pointer && scale) {
+              // Calculate position percentage (BMI scale from 16 to 40)
+              let percentage = ((bmi - 16) / (40 - 16)) * 100;
+
+              // Limit percentage between 0 and 100
+              percentage = Math.max(0, Math.min(100, percentage));
+
+              // Set pointer position
+              pointer.style.left = percentage + "%";
+            }
+          } catch (error) {
+            alert(
+              "An error occurred during calculation. Please check your inputs and try again."
+            );
+            console.error(error);
+          }
+        });
+    </script>
+
+    <!-- Bootstrap JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

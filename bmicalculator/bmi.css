@@ -1,0 +1,173 @@
+body {
+  background: linear-gradient(to right, rgb(2, 8, 6) 50%, rgb(8, 56, 41) 100%);
+  min-height: 100vh;
+  padding: 20px 0;
+  margin: 0px;
+}
+
+.card {
+  border-radius: 15px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  background: linear-gradient(
+    135deg,
+    rgb(27, 93, 66) 50%,
+    rgb(117, 243, 190) 100%
+  );
+  padding: 20px;
+}
+h2 {
+  text-shadow: 4px 4px 5px rgb(0, 0, 0);
+}
+
+.form-control {
+  border-radius: 10px;
+  padding: 12px;
+  border: 1px solid #ddd;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 0 3px rgb(117, 243, 190, 0.2);
+  border-color: rgb(27, 93, 66);
+}
+
+.btn-primary {
+  text-shadow: 4px 4px 5px rgb(0, 0, 0);
+  background: linear-gradient(
+    135deg,
+    rgb(27, 93, 66) 50%,
+    rgb(117, 243, 190) 100%
+  );
+  border: none;
+  border-radius: 10px;
+  padding: 12px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(
+    135deg,
+    rgb(117, 243, 190) 50%,
+    rgb(27, 93, 66) 100%
+  );
+  transform: translateY(-2px);
+}
+
+#result-box {
+  border-radius: 10px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.alert-info {
+  background-color: #cce5ff;
+  border-color: #b8daff;
+}
+
+.alert-success {
+  background-color: #d4edda;
+  border-color: #c3e6cb;
+}
+
+.alert-warning {
+  background-color: #fff3cd;
+  border-color: #ffeeba;
+}
+
+.alert-danger {
+  background-color: #f8d7da;
+  border-color: #f5c6cb;
+}
+
+/* BMI Scale Styling */
+.bmi-scale-container {
+  position: relative;
+  margin-top: 20px;
+  padding-top: 30px;
+}
+
+.bmi-scale {
+  display: flex;
+  height: 30px;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.bmi-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.bmi-section.underweight {
+  background-color: #17a2b8;
+}
+
+.bmi-section.normal {
+  background-color: #28a745;
+}
+
+.bmi-section.overweight {
+  background-color: #ffc107;
+}
+
+.bmi-section.obese {
+  background-color: #dc3545;
+}
+
+.bmi-pointer {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 30px;
+  background-color: #000;
+  transform: translateX(-50%);
+}
+
+.bmi-pointer:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid #000;
+}
+
+.bmi-scale-labels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+  font-size: 12px;
+  color: #666;
+}
+
+#bmi-remark {
+  font-style: italic;
+  color: #555;
+}
+
+/* Unit toggle styling */
+.form-check-input:checked {
+  border-color: rgb(117, 243, 190);
+  background-color: rgb(27, 93, 66);
+}
+
+.form-check-label {
+  font-weight: 500;
+  cursor: pointer;
+}

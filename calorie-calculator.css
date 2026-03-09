@@ -1,0 +1,308 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap");
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Montserrat", sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: rgb(2, 8, 6);
+    color: rgb(13, 61, 41);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Main Calculator Container */
+.calculator-container {
+    flex: 1;
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+    width: 100%;
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: rgb(13, 61, 41);
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.calculator-card {
+    background: rgba(149, 227, 195, 0.1);
+    border: 2px solid rgb(13, 61, 41);
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 0 20px rgba(149, 227, 195, 0.3);
+}
+
+/* Form Groups */
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: rgb(13, 61, 41);
+    font-size: 1.1rem;
+}
+
+/* Input Styles */
+input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid rgb(13, 61, 41);
+    border-radius: 8px;
+    color: rgb(13, 61, 41);
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: rgb(13, 61, 41);
+    box-shadow: 0 0 10px rgba(149, 227, 195, 0.5);
+}
+
+/* Radio Button Styles */
+.radio-group {
+    display: flex;
+    gap: 20px;
+}
+
+.radio-group-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.radio-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-weight: 500;
+    color: rgb(13, 61, 41);
+}
+
+.radio-label input[type="radio"] {
+    display: none;
+}
+
+.radio-custom {
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgb(13, 61, 41);
+    border-radius: 50%;
+    margin-right: 10px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.radio-label input[type="radio"]:checked + .radio-custom {
+    background: rgb(13, 61, 41);
+    box-shadow: 0 0 10px rgba(149, 227, 195, 0.7);
+}
+
+.radio-label input[type="radio"]:checked + .radio-custom::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: rgb(2, 8, 6);
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Button Styles */
+.button-group {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.calculate-btn {
+    background:transparent;
+    color:  rgb(72, 220, 158);
+    border: 2px solid rgb(13, 61, 41);
+}
+
+.calculate-btn:hover {
+    background:  rgb(72, 220, 158);
+    color:rgb(2, 8, 6) ;
+    box-shadow: 0 0 15px rgba(149, 227, 195, 0.7);
+}
+
+.reset-btn {
+    background: transparent;
+    color: rgb(240, 86, 35);
+    border: 2px solid rgb(13, 61, 41);
+}
+
+.reset-btn:hover {
+    background:  rgb(255, 120, 75);
+    color: rgb(2, 8, 6);
+    box-shadow: 0 0 15px rgba(149, 227, 195, 0.7);
+}
+
+/* Results Container */
+.results-container {
+    margin-top: 30px;
+    padding: 25px;
+    background: rgba(149, 227, 195, 0.1);
+    border: 2px solid rgb(13, 61, 41);
+    border-radius: 10px;
+}
+
+.results-container h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: rgb(13, 61, 41);
+    font-size: 1.8rem;
+}
+
+.result-item {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: rgba(2, 8, 6, 0.5);
+    border-radius: 5px;
+}
+
+.result-label {
+    font-weight: 600;
+    color: rgb(13, 61, 41);
+}
+
+.result-value {
+    font-weight: 700;
+    color: rgb(13, 61, 41);
+    font-size: 1.1rem;
+}
+
+.result-info {
+    margin-top: 20px;
+    padding: 15px;
+    background: rgba(2, 8, 6, 0.5);
+    border-radius: 5px;
+}
+
+.result-info p {
+    margin-bottom: 8px;
+    color: rgb(13, 61, 41);
+}
+
+/* Footer Styles (matching index.php) */
+.footer {
+    background: rgb(2, 8, 6);
+    color: rgb(13, 61, 41);
+    padding: 32px 0 12px 0;
+    margin-top: auto;
+}
+
+.footer-container {
+    height: 200px;
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px;
+}
+
+.footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.footer-logo {
+    width: 36px;
+    height: 36px;
+}
+
+.footer-title {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.footer-bottom {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 0.96em;
+    color: rgb(13, 61, 41);
+    letter-spacing: 0.5px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .calculator-container {
+        margin: 20px auto;
+        padding: 15px;
+    }
+    
+    h1 {
+        font-size: 2rem;
+    }
+    
+    .calculator-card {
+        padding: 20px;
+    }
+    
+    .radio-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .button-group {
+        flex-direction: column;
+    }
+    
+    button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        padding: 15px 20px;
+    }
+    
+    nav ul {
+        gap: 15px;
+    }
+    
+    nav .anc {
+        font-size: 0.9em;
+    }
+    
+    .logo {
+        width: 60px;
+        height: 45px;
+    }
+}
